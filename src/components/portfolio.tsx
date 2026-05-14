@@ -1,27 +1,4 @@
-import Image from "next/image";
-import { portraits } from "@/lib/portfolio";
-
-const aspectClass: Record<NonNullable<typeof portraits[number]["aspect"]>, string> = {
-  portrait: "aspect-[4/5]",
-  tall: "aspect-[3/5]",
-  square: "aspect-square",
-  wide: "aspect-[5/4]",
-};
-
-const spanClass = [
-  "md:col-span-4",
-  "md:col-span-4 md:row-span-2",
-  "md:col-span-4",
-  "md:col-span-6",
-  "md:col-span-3 md:row-span-2",
-  "md:col-span-3",
-  "md:col-span-3",
-  "md:col-span-3",
-  "md:col-span-6 md:row-span-2",
-  "md:col-span-3",
-  "md:col-span-3",
-  "md:col-span-3",
-];
+import { Gallery } from "./gallery";
 
 export function Portfolio() {
   return (
@@ -37,6 +14,9 @@ export function Portfolio() {
               A studio that prints
               <span className="italic"> faces</span> like records.
             </h2>
+            <p className="mt-4 max-w-xl text-sm text-bone/60">
+              Tap any frame to open the full image.
+            </p>
           </div>
           <div className="flex flex-wrap gap-2 text-xs uppercase tracking-hairline text-bone/60">
             {["All", "Editorial", "Brand", "Concept", "Studio"].map((tag, i) => (
@@ -54,35 +34,7 @@ export function Portfolio() {
           </div>
         </div>
 
-        <ul className="grid auto-rows-[18rem] grid-cols-1 gap-3 md:auto-rows-[22rem] md:grid-cols-12">
-          {portraits.map((p, i) => (
-            <li
-              key={p.id}
-              className={`group relative overflow-hidden rounded-2xl bg-bone/[0.03] ${
-                spanClass[i % spanClass.length]
-              }`}
-            >
-              <div className={`relative h-full w-full ${aspectClass[p.aspect ?? "portrait"]}`}>
-                <Image
-                  src={p.src}
-                  alt={p.alt}
-                  fill
-                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                  className="object-cover transition duration-700 ease-out group-hover:scale-[1.03]"
-                />
-              </div>
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/0 to-ink/0 opacity-90" />
-              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-4 text-xs uppercase tracking-hairline text-bone/80">
-                <span>{p.caption}</span>
-                {p.tag && (
-                  <span className="rounded-full border border-bone/20 bg-ink/40 px-2 py-1 backdrop-blur">
-                    {p.tag}
-                  </span>
-                )}
-              </div>
-            </li>
-          ))}
-        </ul>
+        <Gallery />
 
         <p className="mt-10 text-xs uppercase tracking-hairline text-bone/40">
           Placeholders shown. Replace by adding files to{" "}
